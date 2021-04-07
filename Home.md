@@ -1,0 +1,76 @@
+# : Developing earthquake information application.
+
+# Name:
+Harika Gurram
+
+# Class ID:
+13
+
+# Student ID:
+16300892
+
+# Lesson Overview:
+
+This lesson helps in understanding some important aspects of android such as fetching JSON data from APIs, parsing the JSON data, handling errors, using the Async Task Class and some Java elements along with usage of List View.
+
+# Programming Elements:
+
+RESTful Services, List View, Adapter, Recycling, Multi-Threading and Async Task.
+
+# In Class Programming (ICP):
+
+### Earthquake Info App:
+Create a mobile application with the following requirements.
+
+The main activity should be a list of earthquakes.
+
+On clicking any item Earthquake, the user must be directed to the webpage of USGS which contains further information about the earthquake in the web browser.
+
+Follow all the three TODO instructions in the QueryUtils.java file and two more TODO instructions in the EarthquakeActivity.java file and AndroidManifest.xml to complete the functionality.
+
+### SUMMARY:
+
+In this ICP, we make an app that has a scrollable list of earthquakes in the Main Acitivy with information for each earthquake taken from an API. If an earthquake list item is clicked, there is a redirect to a browser window that contains more information about the earthquake. This was in general an easy ICP that caused little problem. If it had to be made easier, the relevant todo items #1-3 in the ICP could point out specific functions not mentioned directly in the lesson that would be needed for the string and JSON operations, which is where I got a little stuck looking up information.
+
+### Source Code:
+
+* In this ICP we were asked to create an android application which should display a list of information regarding earthquakes and if we click on any of the item in the list it should redirect to USGS website where we can find more information about that particular earthquake in the list.
+
+* The Earthquake.java file contains the information related to a single earthquake like: magnitude, location, time in milliseconds and url.
+
+* Then, in QueryUtils.java file i have performed three Todo operations: First i have created a URL from requestURL string and made a GET request to it. url = new URL(requestUrl);
+
+* Then i have performed read operation from the Url connection and stored the JSON response as a string and then i have parsed this JSON response string into JSON object to obtain values earthquake parameters like: magnitude, Place, time and Url.
+
+* In Earthquake_Activity.java file i have performed the Fourth Todo operation by creating an intent to view the earthquake Uri. Then i have sent the created intent to launch a new activity.
+Intent eqIntent = new Intent(Intent.ACTION_VIEW, earthquakeUri);
+startActivity(eqIntent);
+
+* Then in the AndroidManifest.xml file i have added the internet permission which is the fifth Todo operation in the application.
+
+* EarthquakeAdapter.jave file is used to create an list item layout for each earthquake and created list item layouts will be provided to an adapter to display to the user.
+
+* Then i have set the colors for the magnitude based on the severity of the earthquake in Colors.xml file.
+
+* When we create a Android application the text in the header field will be on the left side by default. In order to align the text in center i have created action_bar.xml file and change the background color of header in styles.xml file.
+
+Below is the Earthquake class file describing an Earthquake object (used for each item in the list).
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/2.PNG)
+
+The Main Activity, EarthquakeActivity uses an AsyncTask to make a network call to the API to get the earthquake info/Earthquake objects (by calling queryUtils) for a given URL and to update the user interface with that data and an Adapter.
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/2.PNG)
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/2.PNG)
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/2.PNG)
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/2.PNG)
+
+### Outputs:
+
+* The below are the output screenshots of the application showing the list of all the earthquakes that are reported recently.
+
+* We can click on any of the item in above screenshot then it will be redirected to the below screenshot page providing more information about that particular earthquake item.
+
+* The USGS contains interactive maps when we click on them it will provide us with the co-ordinates of earthquake location.
+
+* Finally, i will set a relevant icon to the application by using Image asset in the res folder.
