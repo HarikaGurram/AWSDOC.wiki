@@ -31,7 +31,7 @@ Follow all the three TODO instructions in the QueryUtils.java file and two more 
 
 ## SUMMARY:
 
-In this ICP, we make an app that has a scrollable list of earthquakes in the Main Acitivy with information for each earthquake taken from an API. If an earthquake list item is clicked, there is a redirect to a browser window that contains more information about the earthquake. This was in general an easy ICP that caused little problem. If it had to be made easier, the relevant todo items #1-3 in the ICP could point out specific functions not mentioned directly in the lesson that would be needed for the string and JSON operations, which is where I got a little stuck looking up information.
+In this ICP, we make an app that has a scrollable list of earthquakes in the Main Acitivy with information for each earthquake taken from an API. If an earthquake list item is clicked, there is a redirect to a browser window that contains more information about the earthquake. 
 
 ## Source Code:
 
