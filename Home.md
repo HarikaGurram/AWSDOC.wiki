@@ -1,4 +1,4 @@
-# : Developing earthquake information application.
+# : Accessing the hardware components of the Androidsystem
 
 ## Name:
 Harika Gurram
@@ -11,112 +11,117 @@ Harika Gurram
 
 ## Lesson Overview:
 
-This lesson helps in understanding some important aspects of android such as fetching JSON data from APIs, parsing the JSON data, handling errors, using the Async Task Class and some Java elements along with usage of List View.
+In this lesson, we will learn how to access the different components of the Android system such as the camera, location, and sensors. These can be incorporated in any apps to add more features in addition to apps that are built entirely on these components.
 
 ## Programming Elements:
 
-RESTful Services, List View, Adapter, Recycling, Multi-Threading and Async Task.
+Accessing the different hardware components of the Android system(location, camera, microphone, Accelerometer, Gyroscope)
 
 # In Class Programming (ICP):
 
-## Earthquake Info App:
+## Accessing the hardware components of the Androidsystem:
 
-Create a mobile application with the following requirements.
+1.Google Maps:
 
-The main activity should be a list of earthquakes.
+   a. Modify the LocationActivityclass to display user's current location with a marker on the map
 
-On clicking any item Earthquake, the user must be directed to the webpage of USGS which contains further information about the earthquake in the web browser.
+   b. Hint: Use Location service and Geocoder classes to complete the task
 
-Follow all the three TODO instructions in the QueryUtils.java file and two more TODO instructions in the EarthquakeActivity.java file and AndroidManifest.xml to complete the functionality.
+   c. Reference: https://developers.google.com/maps/documentation/android-api/current-place-tutorial
+
+2.Camera:Modify the CameraActivityclass to capture the image
+
+3.Audio (microphone): Modify the AudioRecordingActivityclass to record and reply the audio
+
+4.Storage:Modify the StorageActivityclass to store and display the stored text
 
 ## SUMMARY:
 
-In this ICP, we make an app that has a scrollable list of earthquakes in the Main Acitivy with information for each earthquake taken from an API. If an earthquake list item is clicked, there is a redirect to a browser window that contains more information about the earthquake. 
+
 
 ## Source Code:
 
-* In this ICP we were asked to create an android application which should display a list of information regarding earthquakes and if we click on any of the item in the list it should redirect to USGS website where we can find more information about that particular earthquake in the list.
+* In this ICP we were asked to access hardware components of the android system like Location, camera, microphone and Storage.
 
-* The Earthquake.java file contains the information related to a single earthquake like: magnitude, location, time in milliseconds and url.
+* The MainActivity.java file contains four buttons related to the four hardware components. If we click on any of the button then we will be redirected to the corresponding java class.
 
-* Then, in QueryUtils.java file i have performed three Todo operations: First i have created a URL from requestURL string and made a GET request to it. url = new URL(requestUrl);
 
-* Then i have performed read operation from the Url connection and stored the JSON response as a string and then i have parsed this JSON response string into JSON object to obtain values earthquake parameters like: magnitude, Place, time and Url.
 
-* In Earthquake_Activity.java file i have performed the Fourth Todo operation by creating an intent to view the earthquake Uri. Then i have sent the created intent to launch a new activity.
-Intent eqIntent = new Intent(Intent.ACTION_VIEW, earthquakeUri);
-startActivity(eqIntent);
+* When the user clicks on display current location then he will redirected to the below page.
 
-* Then in the AndroidManifest.xml file i have added the internet permission which is the fifth Todo operation in the application.
+* In order to obtain the user's current location we need to obtain maps and location so i have generated the Google maps API token and placed them in the strings.xml and androidmanifest.xml file. Then i have requested the ACCESS_FINE_LOCATION(permission for GPS provider) and ACCESS_COARSE_LOCATION(permission for network provider) in order to obtain the user's current location.
 
-* EarthquakeAdapter.jave file is used to create an list item layout for each earthquake and created list item layouts will be provided to an adapter to display to the user.
 
-* Then i have set the colors for the magnitude based on the severity of the earthquake in Colors.xml file.
 
-* When we create a Android application the text in the header field will be on the left side by default. In order to align the text in center i have created action_bar.xml file and change the background color of header in styles.xml file.
 
-Below is the Earthquake class file describing an Earthquake object (used for each item in the list).
+* When the user clicks on capture a photo then he will redirected to the below page.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/2.PNG)
+* I have changed the ACTION_IMAGE_CAPTURE function so that when the user clicks on the camera button then the camera app will be opened and we can capture the image. And also the captured image is displayed below the camera button.
 
-The Main Activity, EarthquakeActivity uses an AsyncTask to make a network call to the API to get the earthquake info/Earthquake objects (by calling queryUtils) for a given URL and to update the user interface with that data and an Adapter.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/3.PNG)
+* When the user clicks on Record Audio button then he will redirected to the below page.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/4.PNG)
+* There are four options available on the screen: start a recording,stop a recording, play a recording and stop play.
 
-An Adapter takes content from the Earthquakes list and converts each item into a view that is placed in the group view ListView, which displays it as a scrollable list.
+* When the users clicks on start recording then we need to allow the microphone to record the audio by giving the permission.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/5.PNG)
+* The have written the methods: startRecord(),stopRecord(),playRecord(), and stopPlay() inorder to obtain the required functionality for accessing the microphone hardware component of the android system.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/6.PNG)
 
-### **TODO1: Create a URL from the requestUrl string and make a GET request to it.**
 
-Done in QueryUtils.java
 
-I make a new URL object and use HttpURLConnection object to make a GET request to it. I send a message to log if the response for the request was not successful AKA 200.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/7.PNG)
+* When the user clicks on Save Notes button then he will redirected to the below page.
 
-### **TODO2: Read from the Url Connection and store it as a string(jsonResponse).**
+* Here the user needs to enter the text to be stored in the empty field provided and he need to click on the save button. To see the store text he need to click on the load button.
 
-Done in QueryUtils.java
+* If the user wants to store more information he can simply add it through the field provided and the added text will be appended to the already existing text stored.
 
-I take information from the open URL Connection as a stream and add each line of information to a StringBuilder object. I store the StringBuilder as a string.
+* The StorageActivity.java file contains save and load methods to get the required functionality.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/8.PNG)
 
-### **TODO3: Parse the jsonResponse string obtained in step 2 above into JSONObject to extract the values of "mag","place","time","url"for every earth quake and create corresponding Earthquake objects with them. Add each earthquake object to the list(earthquakes) and return it.**
 
-Done in QueryUtils.java
 
-I turn the string into a JSON object and for each earthquake, I parse the Earthquake object/list item values by using the API documentation. All the earthquakes are in "features" and each earthquake has the needed values in "properties". I use the values to make the Earthquake objects and add them to a List that is returned.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/9.PNG)
 
-### **TODO4: Create a new intent to view the earthquake URI. Send the intent to launch a new activity.**
+* The below is the action_bar.xml used to make the text align in center of the header of the application.
 
-Done in EarthquakeActivity.java
 
-Added an implicit intent to launch a browser page looking up the URL associated with the Earthquake object/list item. If the intent does not work, I use Toast and the log to send a message.
+* The below are the four xml files corresponding to the four .java files.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/10.PNG)
 
-### **TODO5: Add internet permission.**
 
-Done in AndroidManifest.xml
 
-Just added one line to be able to make network calls and use API.
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/11.PNG)
+
+
+
+
+
+
+
+
+
+
+
+* The below is the AndroidManifest.xml file where we add the internet,GPS,record and storage permissions. I have also placed the token generated through google maps API in this xml file.
+
+
+
+
+* The below are the xml files used for styling the application.
+
+
+
+
+
+* The below is the build.gradle file where i have implemented the google plays services.
+
+
+Outputs:
+The below are the output screenshots explaining the working of the application.
+
+
+
 
 ## Outputs:
-
-* The below are the output screenshots of the application showing the list of all the earthquakes that are reported recently.
-
-* We can click on any of the item in above screenshot then it will be redirected to the below screenshot page providing more information about that particular earthquake item.
-
-* The USGS contains interactive maps when we click on them it will provide us with the co-ordinates of earthquake location.
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP3/Documentation/1.PNG)
