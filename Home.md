@@ -45,14 +45,9 @@ Accessing the different hardware components of the Android system(location, came
 
 * The MainActivity.java file contains four buttons related to the four hardware components. If we click on any of the button then we will be redirected to the corresponding java class.
 
-
-
 * When the user clicks on display current location then he will redirected to the below page.
 
 * In order to obtain the user's current location we need to obtain maps and location so i have generated the Google maps API token and placed them in the strings.xml and androidmanifest.xml file. Then i have requested the ACCESS_FINE_LOCATION(permission for GPS provider) and ACCESS_COARSE_LOCATION(permission for network provider) in order to obtain the user's current location.
-
-
-
 
 * When the user clicks on capture a photo then he will redirected to the below page.
 
@@ -67,10 +62,6 @@ Accessing the different hardware components of the Android system(location, came
 
 * The have written the methods: startRecord(),stopRecord(),playRecord(), and stopPlay() inorder to obtain the required functionality for accessing the microphone hardware component of the android system.
 
-
-
-
-
 * When the user clicks on Save Notes button then he will redirected to the below page.
 
 * Here the user needs to enter the text to be stored in the empty field provided and he need to click on the save button. To see the store text he need to click on the load button.
@@ -79,49 +70,60 @@ Accessing the different hardware components of the Android system(location, came
 
 * The StorageActivity.java file contains save and load methods to get the required functionality.
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/a.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/b.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/c.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/d.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/e.PNG)
 
-* The below is the action_bar.xml used to make the text align in center of the header of the application.
-
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/f.PNG)
 
 * The below are the four xml files corresponding to the four .java files.
 
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/g.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/h.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/i.PNG)
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/j.PNG)
 
-
-
-
-
-
-
-
-
-
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/k.PNG)
 
 * The below is the AndroidManifest.xml file where we add the internet,GPS,record and storage permissions. I have also placed the token generated through google maps API in this xml file.
-
 
 
 
 * The below are the xml files used for styling the application.
 
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/l.PNG)
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/m.PNG)
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/n.PNG)
 
 
 
 * The below is the build.gradle file where i have implemented the google plays services.
 
-
-Outputs:
-The below are the output screenshots explaining the working of the application.
-
-
-
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/o.PNG)
 
 ## Outputs:
+
+The below are the output screenshots explaining the working of the application.
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/03.PNG)
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/o1.PNG)
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/02.PNG)
+
+
+
+
