@@ -1,4 +1,4 @@
-# : Accessing the hardware components of the Androidsystem
+# Mobile ICP :  Speech to Text and Text to Speech
 
 ## Name:
 Harika Gurram
@@ -11,119 +11,113 @@ Harika Gurram
 
 ## Lesson Overview:
 
-In this lesson, we will learn how to access the different components of the Android system such as the camera, location, and sensors. These can be incorporated in any apps to add more features in addition to apps that are built entirely on these components.
+In this lesson, we are going to discuss speech to text and text to speech applications.
 
 ## Programming Elements:
 
-Accessing the different hardware components of the Android system(location, camera, microphone, Accelerometer, Gyroscope)
+Speech to Text and Text to Speech
 
 # In Class Programming (ICP):
 
-## Accessing the hardware components of the Androidsystem:
+Create a Medical AssistantApplication in the following steps.
 
-1.Google Maps:
+# Source Code:
 
-   a. Modify the LocationActivityclass to display user's current location with a marker on the map
+The below is the source code for the application where i have used the source code of speech to text use case and made the required changes to complete the application. It contains all the the functionalities.
 
-   b. Hint: Use Location service and Geocoder classes to complete the task
+The onInIt function displays hello, whenever the app is loaded, whereas the startvoiceinput displays the google Speech-to-text prompt and starts recognizing the voice, and the last function is to display the text on the screen.
 
-   c. Reference: https://developers.google.com/maps/documentation/android-api/current-place-tutorial
+In the below AndroidManifest.xml file i have added the permission to record the audio which is used for the microphone.
 
-2.Camera:Modify the CameraActivityclass to capture the image
+The XML file corresponding to the MainActivity.java file where i have aligned all the buttons properly which are to be displayed on the frond end of the application.
 
-3.Audio (microphone): Modify the AudioRecordingActivityclass to record and reply the audio
+The action_bar.xml file which i have used to adjust the text to center in the header of the application.
 
-4.Storage:Modify the StorageActivityclass to store and display the stored text
+As soon as the app opens,it should say hello, i have written this logic in mainactivity.
 
-## SUMMARY:
+We were asked to display a message(Hello) from the assistant as soon as we open the application. The corresponding code is added the MainActivity.java file.
 
+Then the user clicks on the mic button to say hello. Once the user said hello, the app should speak, "what is your name?"
+Once we receive a message from the assistant(application) we need to reply back with an hello by clicking on the mic button. Then the assistant will ask for our user name.
 
+Then the user clicks on the mic button to say, "My name is" +. Also, show the name on the screen
+When the assistant asks for the user name the user need to reply back with his name by using the mic button. And also the name of the user is extracted from the user's reply and saved it as editor level. And the user name is displayed on the screen.
 
-## Source Code:
-
-* In this ICP we were asked to access hardware components of the android system like Location, camera, microphone and Storage.
-
-* The MainActivity.java file contains four buttons related to the four hardware components. If we click on any of the button then we will be redirected to the corresponding java class.
-
-* When the user clicks on display current location then he will redirected to the below page.
-
-* In order to obtain the user's current location we need to obtain maps and location so i have generated the Google maps API token and placed them in the strings.xml and androidmanifest.xml file. Then i have requested the ACCESS_FINE_LOCATION(permission for GPS provider) and ACCESS_COARSE_LOCATION(permission for network provider) in order to obtain the user's current location.
-
-* When the user clicks on capture a photo then he will redirected to the below page.
-
-* I have changed the ACTION_IMAGE_CAPTURE function so that when the user clicks on the camera button then the camera app will be opened and we can capture the image. And also the captured image is displayed below the camera button.
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c1.PNG)
 
 
-* When the user clicks on Record Audio button then he will redirected to the below page.
-
-* There are four options available on the screen: start a recording,stop a recording, play a recording and stop play.
-
-* When the users clicks on start recording then we need to allow the microphone to record the audio by giving the permission.
-
-* The have written the methods: startRecord(),stopRecord(),playRecord(), and stopPlay() inorder to obtain the required functionality for accessing the microphone hardware component of the android system.
-
-* When the user clicks on Save Notes button then he will redirected to the below page.
-
-* Here the user needs to enter the text to be stored in the empty field provided and he need to click on the save button. To see the store text he need to click on the load button.
-
-* If the user wants to store more information he can simply add it through the field provided and the added text will be appended to the already existing text stored.
-
-* The StorageActivity.java file contains save and load methods to get the required functionality.
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/a.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/b.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/c.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/d.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/e.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/f.PNG)
-
-* The below are the four xml files corresponding to the four .java files.
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c2.PNG)
 
 
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/g.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/h.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/i.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/j.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/k.PNG)
-
-* The below is the AndroidManifest.xml file where we add the internet,GPS,record and storage permissions. I have also placed the token generated through google maps API in this xml file.
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c3.PNG)
 
 
-
-* The below are the xml files used for styling the application.
-
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/l.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/m.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/n.PNG)
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c4.PNG)
 
 
-
-* The below is the build.gradle file where i have implemented the google plays services.
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/o.PNG)
-
-## Outputs:
-
-The below are the output screenshots explaining the working of the application.
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/03.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/o1.PNG)
-
-![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP4/Documentation/02.PNG)
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c5.PNG)
 
 
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c6.PNG)
+
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c7.PNG)
+
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c8.PNG)
+
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/c9.PNG)
+
+# Output
+
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/o1.PNG)
+
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/o2.PNG)
+
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/o3.PNG)
+
+
+# When the user asks the following questions, appropriate answers should be given:
+
+### We were asked to implement any three of the below operations. I have implemented all of them.
+
+Question: I am not feeling good. What should I do?
+
+Answer: I can understand. Please tell your symptoms in short.
+
+When the user says I'm not feeling good then the assistant will reply back with a message as :I can understand. Please tell your symptoms in short.
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/q1.PNG)
+
+
+Question: What medicines should I take?
+
+Answer: I think you have a fever. Please take this medicine.
+
+When the user asks what medicines should i take then the assistant will reply back as: I think you have a fever. Please take this medicine.
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/q2.PNG)
+
+
+Question: What time is it?
+
+Answer: The time is +
+
+When the users asks what time is it then the assistant will reply back with the current time.
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/q3.PNG)
+
+
+Question: Thank you, my Medical Assistant
+
+Answer: Thank you too + + Take care
+
+When the user says Thank you then the assistant will reply back with thank you too along with our name as shown below.
+
+![](https://github.com/HarikaGurram/WEB-MobileProgramming/blob/main/Mobile-ICP6/Documentation/q4.PNG)
 
 
